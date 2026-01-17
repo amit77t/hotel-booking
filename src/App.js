@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Booking from "./pages/Booking";
+import Random from "./pages/Random";
+import Reset from "./pages/Reset";
+import NotFound from "./pages/NotFound";
+import { generateHotel } from "./data/hotelData";
 
-function App() {
+export default function App() {
+  const [hotel, setHotel] = useState(generateHotel());
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home hotel={hotel} />} />
+        <Route path="/booking" element={<Booking hotel={hotel} setHotel={setHotel} />} />
+        <Route path="/random" element={<Random hotel={hotel} setHotel={setHotel} />} />
+        <Route path="/reset" element={<Reset setHotel={setHotel} />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
-
-export default App;
